@@ -7,3 +7,17 @@ const io = require('socket.io')(server, {
         origin: '*',
     }
 })
+
+app.set('view engine', 'ejs');
+
+app.get('/home', (req, res) => {
+    res.render('home');
+})
+
+server.listen(3001, () => {
+    console.log('Server is running on port 3001');
+})
+
+io.on('connection', (socket) => {
+    console.log('A user connected: ' + socket.id);
+})
